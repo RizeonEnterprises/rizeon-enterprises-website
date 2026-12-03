@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { MotionProvider } from "@/components/motion/reveal";
 import { SanityLive } from "@/sanity/live";
 import "./globals.css";
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +22,7 @@ const siteUrl = "https://rizeonenterprises.com";
 const siteTitle =
   "Rizeon Enterprises | Custom Software, Web Development & IT Solutions — India & Global";
 const siteDescription =
-  "Rizeon Enterprises – Your Vision, Our Code. Custom desktop & web software, CRMs, responsive websites, Shopify stores, and SEO for clients across India and worldwide—plus certified laptop repairs, refurbished laptops, and genuine IT accessories shipped across India from New Delhi.";
+  "Rizeon Enterprises – Your Vision, Our Code. \nCustom desktop & web software, CRMs, responsive websites, Shopify stores, and SEO for clients across India and worldwide—plus certified laptop repairs, refurbished laptops, and genuine IT accessories shipped across India from New Delhi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -52,11 +53,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
       <body className="min-h-full flex flex-col">
         {/* MotionConfig provider (renders no DOM node, so the flex layout is unchanged). */}
         <MotionProvider>
